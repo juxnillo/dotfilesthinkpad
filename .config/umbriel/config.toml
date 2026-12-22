@@ -1,0 +1,35 @@
+# Configuracion principal de Umbriel para el portatil.
+# Los ajustes estan separados en archivos incluidos.
+# Validar con: umbriel config validate
+
+[include]
+files = [
+  "outputs.toml",
+  "input.toml",
+  "appearance.toml",
+  "keybinds.toml",
+  "rules.toml",
+]
+
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+
+[environment]
+MOZ_ENABLE_WAYLAND = "1"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "gtk3"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+
+[layout]
+mode = "scrolling"
+gap = 12
+extent_presets = [0.5, 1.0]
+
+[layout.scrolling]
+default_extent_fraction = 1.0
+center_focused = "on_overflow"
+
+[overview]
+zoom = 0.4

@@ -1,12 +1,10 @@
 binds {
 // Binds Personales
     Mod+A { spawn "kitty"; }
-    Mod+D { spawn-sh "qs -c noctalia-shell ipc call launcher toggle" ; }
-    Mod+E { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle" ; }
-    Mod+1 { spawn "helium-browser" ; }
-    Mod+2 { spawn-sh "kitty nvim" ; }
-    Mod+3 { spawn "zeditor" ; }
-    Mod+4 { spawn-sh "kitty fresh" ; }
+    Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+E { spawn-sh "noctalia msg panel-toggle session" ; }
+    Mod+1 { spawn "brave-origin" ; }
+    Mod+2 { spawn-sh "zeditor" ; }
 
 // Niri Actions
     Mod+S repeat=false { toggle-overview; }
@@ -16,6 +14,7 @@ binds {
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
     Mod+Shift+P { power-off-monitors; }
+    Mod+Alt+L { spawn-sh "noctalia msg session lock"; }
 
 // Float
         Mod+V       { toggle-window-floating; }

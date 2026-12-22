@@ -1,0 +1,18 @@
+# Apariencia y colores
+
+[appearance]
+prefer_no_csd = true
+border_width = 0
+corner_radius = 20
+
+[appearance.shadow]
+enabled = true
+softness = 40
+offset_x = 0
+offset_y = 5
+
+[colors]
+shadow = "#00000064"
+
+[colors.overview]
+background_tint = "#1e1e2e"

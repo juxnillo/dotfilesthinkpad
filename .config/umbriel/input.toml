@@ -1,0 +1,17 @@
+# Teclado, touchpad y cursor
+
+[input.keyboard]
+layout = "es"
+options = "grp:rctrl_rshift_toggle"
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+disable_while_typing = true
+natural_scroll = true
+click_method = "button_areas"
+scroll_method = "two_finger"
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 34

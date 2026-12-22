@@ -1,0 +1,10 @@
+# Reglas de ventanas
+
+[[window_rule]]
+match.app_id = "^org[.]wezfurlong[.]wezterm$"
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+corner_radius = 20
