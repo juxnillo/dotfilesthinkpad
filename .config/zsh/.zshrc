@@ -24,7 +24,7 @@ alias pacls="pacman -Q"
 alias aurls="pacman -Qm"
 # alias yay="paru"
 alias orphan="pacman -Qdtq"
-alias killorphan="pacman -Qtdq | sudo pacman -Rns -"
+alias killorphan="pacman -Qtdq | xargs -r pacman -Rns "
 
 # Archivos & procesos
 alias c="clear"
@@ -36,10 +36,9 @@ alias l.='eza -a | grep -E "^\."'
 alias untar="tar -zxvf"
 # alias lobby="rm -rf"        # peligroso: mejor rm con confirmación
 # alias fuckoff="pkill -u"    # peligroso: mata todos tus procesos
-alias reload='source "${ZDOTDIR:-$HOME/.config/zsh}/.zshrc"'
+alias reload="exec zsh"
 # alias mkdir="mkdir -pv"     # evita romper scripts que usan mkdir
 alias mounts="mount | column -t"
-# alias mount="mount | column -t"  # no shadows el comando real mount
 alias ..="cd .."
 alias ff="fastfetch"
 
