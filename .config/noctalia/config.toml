@@ -4,15 +4,15 @@ order = [ "Transparente" ]
     [bar.Transparente]
     background_opacity = 0.0
     capsule = true
-    center = [ "workspaces" ]
+    center = []
     color = "primary"
     compositor_blur = false
     concave_edge_corners = false
-    end = [ "tray", "widget", "wallpaper", "notifications", "clipboard", "bluetooth", "volume", "group:g2" ]
-    font_family = "Adwaita Sans"
+    end = [ "tray", "color_picker", "wallpaper", "notifications", "clipboard", "bluetooth", "volume", "group:g2" ]
+    font_family = "Proxima Nova"
     margin_ends = 0
     shadow = false
-    start = [ "cpu", "ram", "group:g1" ]
+    start = [ "workspaces", "cpu", "ram", "group:g1" ]
 
         [[bar.Transparente.capsule_group]]
         accordion = false
@@ -32,7 +32,7 @@ order = [ "Transparente" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "clock", "session" ]
+        members = [ "battery", "clock", "session" ]
         opacity = 1.0
         padding = 6.0
 
@@ -42,13 +42,27 @@ hidden_tabs = [ "monitor", "power" ]
     [[control_center.shortcuts]]
     type = "notification"
 
+[idle]
+behavior_order = [ "lock", "screen-off" ]
+pre_action_fade_seconds = 2.0
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 300
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 360
+
 [lockscreen]
 fingerprint = false
 
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-3" ]
+widget_order = [ "lockscreen-login-box@eDP-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -113,6 +127,33 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-3" ]
         show_unlock_hint = true
         show_weather = true
 
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 682.0
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
 [osd.kinds]
 media = false
 media_volume = false
@@ -122,8 +163,12 @@ enabled = [ "noctalia/bongocat", "oldirtty/color_picker" ]
 
 [shell]
 app_icon_color = "on_surface_variant"
+avatar_path = "/home/wan/Imágenes/wallpapers/anime/wallhaven-gwvpxe.jpg"
 font_family = "Adwaita Sans"
 polkit_agent = true
+
+    [shell.greeter_sync]
+    auto_sync = true
 
     [shell.launcher]
     layout = "simple"
@@ -140,9 +185,9 @@ polkit_agent = true
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "ADW"
-custom_palette = "theme"
+custom_palette = "Detroit87-Model-500"
 mode = "dark"
-source = "builtin"
+source = "custom"
 wallpaper_scheme = "m3-content"
 
 [wallpaper]
@@ -154,13 +199,16 @@ transition = [ "crt", "disc", "honeycomb", "melt", "vortex", "wipe" ]
     enabled = true
 
     [wallpaper.default]
-    path = "/home/wan/Imágenes/WP/1369354.jpeg"
+    path = "/home/wan/Imágenes/WP/wallpaperflare.com_wallpaper1.jpg"
 
     [wallpaper.last]
-    path = "/home/wan/Imágenes/WP/wallhaven-5yg5y9.jpg"
+    path = "/home/wan/Imágenes/WP/wallpaperflare.com_wallpaper1.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/wan/Imágenes/WP/wallhaven-5yg5y9.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/wan/Imágenes/WP/wallpaperflare.com_wallpaper1.jpg"
 
 [widget.cat]
 audio_spectrum = true
@@ -192,17 +240,3 @@ type = "oldirtty/color_picker:widget"
 [widget.workspaces]
 show_labels = false
 style = "focus_hint"
-
-[idle]
-behavior_order = [ "lock", "screen-off" ]
-pre_action_fade_seconds = 2.0
-
-    [idle.behavior.lock]
-    timeout = 300
-    action = "lock"
-    enabled = true
-
-    [idle.behavior.screen-off]
-    timeout = 360
-    action = "screen_off"
-    enabled = true

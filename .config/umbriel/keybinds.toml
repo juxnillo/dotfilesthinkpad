@@ -76,7 +76,7 @@
 "Mod+Shift+K" = "column-move-to-output-up"
 "Mod+Shift+L" = "column-move-to-output-right"
 
-# Capturas: Umbriel delega en Noctalia para usar su selector y preferencias.
+# Capturas
 "Print" = "spawn noctalia msg screenshot-region"
 "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
 "Alt+Print" = "spawn noctalia msg screenshot-window"
@@ -91,7 +91,7 @@
 "XF86AudioPrev" = "spawn playerctl previous"
 "XF86AudioNext" = "spawn playerctl next"
 
-# Rueda del raton: navegar por espacios, columnas y mover columnas
+# Rueda del raton
 "Mod+WheelDown" = "workspace-next"
 "Mod+WheelUp" = "workspace-previous"
 "Mod+Ctrl+WheelDown" = "column-move-to-workspace-next"

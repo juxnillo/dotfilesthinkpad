@@ -19,27 +19,18 @@ return {
         { section = 'header' },
         { section = "keys", indent = 1,gap = 1, padding = 1 },
         { section = 'recent_files', icon = ' ', title = 'Recent Files', cwd = true, indent = 3, padding = 2 },
-        -- { icon = " ", title = "Projects", section = "projects", indent = 3, padding = 2 },
         { section = "startup" },
         { pane = 1, padding = 2 },
       },
     },
-    -- explorer = { enabled = true },
     image = { enabled = true },
     indent = { enabled = true },
-    -- input = { enabled = true },
     lazygit = { enabled = true },
     picker = { enabled = true },
     notifier = { enabled = true },
-    -- git = { enabled = true },
     quickfile = { enabled = true },
-    -- scope = { enabled = true },
-    -- scroll = { enabled = true },
     scratch = { enabled = true },
-    -- statuscolumn = { enabled = true },
     terminal = { enabled = true },
-    -- toggle = { enabled = true },
-    -- words = { enabled = true },
   },
   keys = {
     { "<leader>lg", function() Snacks.lazygit() end, desc = "[L]azy[G]it" },
@@ -68,9 +59,8 @@ return {
       "<leader>/",
       function()
         Snacks.picker.lines({
-          -- use the Select layout
           layout = {
-            preset = "select",                     -- ⟵ preset defined in docs :contentReference[oaicite:0]{index=0}
+            preset = "select",
           },
         })
       end,

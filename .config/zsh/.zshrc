@@ -22,7 +22,6 @@ alias pac="paru -S"
 alias yeet="paru -Rns"
 alias pacls="pacman -Q"
 alias aurls="pacman -Qm"
-# alias yay="paru"
 alias orphan="pacman -Qdtq"
 alias killorphan="pacman -Qtdq | xargs -r pacman -Rns "
 
@@ -34,19 +33,13 @@ alias la='eza -a --icons --color=auto --group-directories-first'
 alias l='eza -F --icons --color=auto --group-directories-first'
 alias l.='eza -a | grep -E "^\."'
 alias untar="tar -zxvf"
-# alias lobby="rm -rf"        # peligroso: mejor rm con confirmación
-# alias fuckoff="pkill -u"    # peligroso: mata todos tus procesos
 alias reload="exec zsh"
-# alias mkdir="mkdir -pv"     # evita romper scripts que usan mkdir
 alias mounts="mount | column -t"
 alias ..="cd .."
 alias ff="fastfetch"
 
-# Flatpak (no instalado actualmente; descomentar si se instala)
-# alias upak="flatpak update"
-# alias pak="flatpak install"
-# alias rmpak="flatpak uninstall"
-# alias lspak="flatpak list"
+# Android
+alias adb='HOME="$XDG_DATA_HOME/android" adb'
 
 # Git
 alias gc="git clone"
@@ -57,11 +50,8 @@ alias gcm="git commit -m"
 alias gp="git push"
 alias gl="git pull"
 
-# VPN (wireguard-tools no está instalado actualmente)
-# alias vpnon="sudo wg-quick up proton"
-# alias vpnoff="sudo wg-quick down proton"
+# Ping
 alias ping5="ping -c 5"
-# alias ping="ping -c 5"  # no shadows el comando real ping
 alias fastping="ping -c 100 -i 0.2"
 
 # Compinit
@@ -74,17 +64,13 @@ else
   compinit -d "$zcompdump"
 fi
 
-# Prompt Themes (clean-detailed, atomic, tokyonight_storm, tokyo, easy-term, gruvbox, broski)
+# Prompt Themes
 eval "$(oh-my-posh init zsh --config ${XDG_CONFIG_HOME:-$HOME/.config}/ohmyposh/broski-theme.omp.json)"
 
 # theFUCK
 if (( ${+commands[thefuck]} )); then
   eval "$(thefuck --alias FUCK)"
 fi
-
-# Spicetify Update (spicetify no está instalado actualmente)
-# alias spiceupdate="spicetify update && spicetify restore && spicetify backup && spicetify backup apply"
-# export PATH=$PATH:/home/wan/.spicetify
 
 # WGET
 alias  wget="wget --hsts-file=$XDG_DATA_HOME/wget-hsts"
@@ -97,10 +83,3 @@ export SAVEHIST=10000
 setopt EXTENDED_HISTORY
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
-
-# Niri-session
-
-if [[ -z "$DISPLAY" && -z "$WAYLAND_DISPLAY" && "$XDG_VTNR" -eq 1 ]]; then
-  exec niri-session -l
-fi
-
